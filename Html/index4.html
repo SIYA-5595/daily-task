@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Card - Switch Case</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            display: flex; 
+            justify-content: center;
+            padding-top: 50px; 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            height: 100%;
+        }
+        .card { 
+            background:linear-gradient(rgb(89, 249, 241),rgb(255, 255, 255));
+            padding: 30px;
+            border-radius: 15px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        select, button { 
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px; 
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        button { 
+            background: #ff4b2b;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover
+        { 
+            background: #ff416c;
+        }
+        #display
+        {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+        }
+        .menu-list 
+        { 
+            text-align: left;
+            background: #f9f9f9;
+            padding: 10px; 
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Hotel Menu</h2>
+    <div class="menu-list">
+        <p>1. burger - ₹550</p>
+        <p>2. pizza- ₹500</p>
+        <p>3. Momos - ₹100</p>
+    </div>
+
+    <select id="menuChoice">
+        <option value="0">-- Select Item --</option>
+        <option value="1">1 (Burger)</option>
+        <option value="2">2 (Pizza)</option>
+        <option value="3">3 (Mamos)</option>
+        <option value="4">4 (Ice cream)</option>
+        <option value="5">5 (hamburger)</option>
+    </select>
+
+    <button onclick="orderNow()">Place Order</button>
+
+    <p id="display">Select something!</p>
+</div>
+
+<script>
+    // Functional approach: No global 'document.getElementById' variables
+    const orderNow = () => {
+        // Event trigger panna udane current state-ah mattum edukkum
+        const choice = Number(document.querySelector('#menuChoice').value);
+        const resultBox = document.querySelector('#display');
+        
+        let message = "";
+        let color = "black";
+
+        // --- Switch Case Logic ---
+        switch (choice) {
+            case 1:
+                message = "Ordered: burger | Price: ₹550";
+                color = "#5d4037";
+                break;
+            case 2:
+                message = "Ordered: Pizza  | Price: ₹500";
+                color = "#3e2723";
+                break;
+            case 3:
+                message = "Ordered: Mamos | Price: ₹100";
+                color = "#e65100";
+                break;
+            case 4:
+                message = "Ordered: Ice cream | Price: ₹30";
+                color = "#e65100";
+                break;
+            case 5:
+                message = "Ordered: hamburger | Price: ₹300";
+                color = "#e65100";
+                break;
+            case 0:
+                message = "Please select an item first!";
+                color = "red";
+                break;
+            default:
+                message = "❌ Item not available!";
+                color = "gray";
+        }
+
+        // Result-ah display pannuvom
+        resultBox.innerText = message;
+        resultBox.style.color = color;
+    };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Welcome Back</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../Css/style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+        <div class="login-header">
+            <h2>Welcome Back</h2>
+            <p>Please login to your account</p>
+        </div>
+
+        <form action="#">
+            <div class="input-container">
+                <div class="icon-box">
+                    <i class="far fa-envelope"></i>
+                </div>
+                <input type="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-container">
+                <div class="icon-box">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <input type="password" placeholder="Password" required>
+            </div>
+
+            <div class="form-options">
+                <label class="checkbox-label">
+                    <input type="checkbox">
+                    <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+              <p id="demo">change the page</p>
+            <button type="submit" onclick='document.getElementById("demo").innerHTML = "Hello JavaScript!"' class="full-width-btn">Login</button>
+        </form>
+
+        <div class="divider">
+            <span>or continue with</span>
+        </div>
+
+        <div class="social-buttons">
+            <button class="social-btn">
+                <i class="fab fa-github" style="color: #fca311;"></i>
+                <span>GitHub</span>
+            </button>
+            <button class="social-btn">
+                <i class="fab fa-facebook" style="color: #1877f2;"></i>
+                <span>Facebook</span>
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

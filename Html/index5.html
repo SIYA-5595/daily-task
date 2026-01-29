@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Order System</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; padding-top: 30px; background: #f4f7f6; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); width: 380px; text-align: center; border: 2px solid #ddd; }
+        select, input, button { width: 100%; padding: 12px; margin-top: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; }
+        button { background: #2ecc71; color: white; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #27ae60; }
+        .menu-list { text-align: left; background: #e8f4fd; padding: 15px; border-radius: 10px; font-size: 14px; color: #2c3e50; }
+        #display { margin-top: 20px; padding: 15px; border-radius: 8px; background: #fff; min-height: 50px; text-align: left; border: 1px dashed #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🍽️ Quick Order</h2>
+    <div class="menu-list">
+        <strong>Today's Menu:</strong><br>
+        1. Burger - ₹550 | 2. Pizza - ₹500 | 3. Momos - ₹100
+    </div>
+
+    <select id="menuChoice">
+        <option value="0">-- Select Food --</option>
+        <option value="1">Burger (₹550)</option>
+        <option value="2">Pizza (₹500)</option>
+        <option value="3">Momos (₹100)</option>
+    </select>
+
+    <label style="display:block; margin-top:10px; font-size:12px; text-align:left;">How many plates?</label>
+    <input type="number" id="qty" value="1" min="1">
+
+    <button onclick="calculateBill()">Calculate Bill</button>
+
+    <div id="display">Select items to see the bill...</div>
+</div>s
+
+<script>
+    const calculateBill = () => {
+        const choice = Number(document.querySelector('#menuChoice').value);
+        const qty = Number(document.querySelector('#qty').value);
+        const display = document.querySelector('#display');
+
+        if (choice === 0 || qty <= 0) {
+            display.innerHTML = "<b style='color:red;'>⚠️ Please select an item and valid quantity!</b>";
+            return;
+        }
+
+        let itemName = "";
+        let price = 0;
+
+        // 1. SWITCH CASE: Item pick panna
+        switch (choice) {
+            case 1: itemName = "Burger"; price = 550; break;
+            case 2: itemName = "Pizza";  price = 500; break;
+            case 3: itemName = "Momos";  price = 100; break;
+        }
+
+        // 2. LOOP: Quantity calculation-ku
+        let subTotal = 0;
+        for (let i = 1; i <= qty; i++) {
+            subTotal += price;
+        }
+        // 3. IF / ELSE IF: Discount calculation-ku
+        let discount = 0;
+        let gift = "No Gift";
+
+        if (subTotal >= 1500) {
+            discount = 20; // 20% Off
+            gift = "FREE Cold Drink 🥤";
+        } else if (subTotal >= 800) {
+            discount = 10; // 10% Off
+            gift = "FREE Chocolate 🍫";
+        } else {
+            discount = 0;
+            gift = "Spend ₹800+ for a gift!";
+        }
+
+        let discAmount = (subTotal * discount) / 100;
+        let finalPay = subTotal - discAmount;
+
+        // Displaying Output
+        display.innerHTML = `
+            <b>Item:</b> ${itemName} (x${qty})<br>
+            <b>Subtotal:</b> ₹${subTotal}<br>
+            <b style="color:green;">Discount:</b> -₹${discAmount} (${discount}%)<br>
+            <hr>
+            <b style="font-size:18px;">Total Payable: ₹${finalPay}</b><br>
+            <p style="color:blue; font-size:12px; margin-top:5px;">🎁 ${gift}</p>
+        `;
+    };
+</script>
+
+</body>
+</html>

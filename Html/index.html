@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Css/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>MyApp</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active" onclick="showPage('dashboard', this)">Dashboard</a></li>
+                <li><a href="#" class="nav-item" onclick="showPage('link', this)">Links</a></li>
+                <li><a href="#" class="nav-item" onclick="showPage('image', this)">image Info</a></li>
+                <li><a href="#" class="nav-item" onclick="showPage('footer', this)">Footer Info</a></li>
+                <li><a href="#" class="nav-item" onclick="showPage('paragraph', this)">Paragraphs</a></li>
+                <li><a href="#" class="nav-item" onclick="showPage('student mark', this)">student mark</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>&copy; 2024</p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Welcome Back</h1>
+                <div class="user-profile">
+                    <span>User</span>
+                    <div class="avatar">U</div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Page: Dashboard -->
+                <div id="dashboard" class="page-section active">
+                    <div class="page-header">
+                        <h2>Dashboard Overview</h2>
+                        <p class="subtitle">Here is what's happening today.</p>
+                    </div>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>Stats</h3>
+                            <p class="highlight">1,234</p>
+                            <p class="caption">Daily Views</p>
+                        </div>
+                        <div class="card">
+                            <h3>Revenue</h3>
+                            <p class="highlight">$540</p>
+                            <p class="caption">Today's Earnings</p>
+                        </div>
+                        <div class="card">
+                            <h3>Users</h3>
+                            <p class="highlight">89</p>
+                            <p class="caption">New Signups</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Page: Links -->
+                <div id="link" class="page-section">
+                    <div class="page-header">
+                        <h2>Reference Links</h2>
+                    </div>
+                    <div class="card">
+                        <ul class="simple-list">
+                            <li><a href="https://www.google.com">
+                                <button><h3>google</h3></button>
+                            </a></li>
+                            <li><a href="https://www.google.com" target="_blank">API Reference</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Page: image -->
+                <div id="image" class="page-section">
+                    <div class="page-header">
+                       <h2>Image Component</h2>
+                    </div>
+
+                    <div class="card image-card">
+                        <div class="image1">
+                           <img src="https://greenparadiselive.com/cdn/shop/files/Arabian_Jamine_Mogra_1.png?v=1725600302&width=1920" alt="Jasmine">
+                        </div>
+
+                        <div class="image2">
+                            <!-- rose.jpeg same project folder la irukanum -->
+                            <img src="../assets/image.png" alt="Rose">
+                        </div>
+                    </div>
+                </div>
+
+  
+                <!-- Page: Footer -->
+                <div id="footer" class="page-section">
+                    <div class="page-header">
+                        <h2>Footer Component <div>Footer content and settings go here.</div></h2>
+                    </div>
+                    <div class="card">
+                        <iframe src="https://png.pngtree.com/element_our/png/20180921/abstract-colorful-light-background-png_110324.jpg" width="50%" height="20%" frameborder="0">image</iframe>
+                            <div class="card1">
+                                <button>Save</button>
+                                <button>Cancel</button>
+                            </div>
+                    </div>
+                </div>
+
+                <!-- Page: Paragraph -->
+                <div id="paragraph" class="page-section">
+                    <div class="page-header">
+                        <h2>Typography</h2>
+                    </div>
+                    <div class="card">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                        <br>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    </div>
+                </div>
+                
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../script.js"></script>
+</body>
+</html>

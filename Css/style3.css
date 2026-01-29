@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Header & Top Bar */
+.top-bar 
+{
+    background: #f8f8f8;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 50px;
+    font-size: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.sub-brands span 
+{
+     margin-right: 20px;
+     color: #555;
+}
+.main-nav 
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 50px;
+    background: white;
+}
+
+.nav-links 
+{
+     display: flex;
+     list-style: none;
+}
+.nav-links li a 
+{
+     text-decoration: none;
+     color: black;
+     font-weight: bold;
+     margin-right: 25px;
+}
+
+.logo img 
+{
+     height: 40px;
+}
+
+.nav-tools 
+{
+     display: flex;
+     align-items: center;
+     gap: 20px;
+     font-size: 18px;
+}
+.search-bar 
+{
+     position: relative;
+}
+.search-bar input 
+{
+     padding: 5px 10px 5px 30px;
+     border: 1px solid #ddd;
+     background: #f4f4f4;
+}
+.search-bar i 
+{
+     position: absolute;
+     left: 10px;
+     top: 8px;
+     font-size: 14px;
+}
+
+/* Hero Section with Slant */
+.hero 
+{
+    height: 600px;
+    background-color: #222;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.hero-split 
+{
+    display: flex;
+    height: 100%;
+}
+
+.hero-left 
+{
+    flex: 1.2;
+    background: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070') center/cover;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+    z-index: 2;
+}
+
+.hero-right
+{
+    flex: 0.8;
+    background: url('https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1760') center/cover;
+    margin-left: -10%;
+}
+
+.hero-content 
+{
+    padding: 100px 50px;
+    z-index: 3;
+}
+
+.hero-content h1 
+{ 
+    font-size: 4rem;
+     margin-bottom: 20px; 
+     line-height: 1.1;
+}
+
+.shop-btn 
+{ 
+    background: none; 
+    border: 1px solid white; 
+    color: rgb(255, 255, 255);
+     padding: 10px 30px;
+      cursor: pointer;
+}
+
+/* Product Grid */
+.product-section 
+{
+    padding: 50px;
+}
+.product-grid 
+{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card 
+{
+    position: relative; 
+    padding-bottom: 20px; 
+}
+
+.product-card img           
+{
+    width: 100%; 
+    background: #f9f9f9; 
+}
+
+.tag   
+{
+    font-size: 10px; 
+    border: 1px solid #ddd; 
+    padding: 2px 5px; 
+}
+
+.product-card h3 
+{
+    font-size: 14px; 
+    margin: 10px 0 5px; 
+}
+
+.product-card p 
+{
+    font-size: 13px; 
+    color: #666; 
+}
+
+.price 
+{
+    font-weight: bold; 
+    color: black !important; 
+    margin-top: 5px; 
+}
+
+.add-btn 
+{
+    position: absolute; 
+    right: 10px; 
+    bottom: 50px; 
+    font-size: 24px; 
+    cursor: pointer; 
+}
+
+/* Footer */
+footer 
+{
+    padding: 50px; 
+    background: white; 
+    border-top: 1px solid #eee; 
+}
+.footer-club 
+{
+    display: flex; 
+    gap: 100px; 
+}
+.club-text h2 
+{
+    color: #d80000; 
+    font-size: 40px; 
+    margin-bottom: 20px; 
+}
+.discover-btn 
+{
+    background: #d80000; 
+    color: white; 
+    border: none; 
+    padding: 15px 40px; 
+    margin-top: 20px; 
+    cursor: pointer; 
+}
+.footer-links 
+{
+    display: flex; 
+    gap: 50px; 
+}
+.link-col h4 
+{
+    font-size: 12px; 
+    color: #999; 
+    margin-bottom: 20px; 
+}
+.link-col a 
+{
+    display: block; 
+    text-decoration: none; 
+    color: #333; 
+    margin-bottom: 10px; 
+    font-size: 14px; 
+}

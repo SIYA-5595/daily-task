@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            margin-top: 15%;
+        }
+
+        .calculator {
+            border: 2px solid #000;
+            padding: 15px;
+            width: 350px;
+            height:350px;
+        }
+
+        input {
+            width: 325 px;
+            height: 40px;
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+
+        button {
+            width: 75px;
+            height: 65px;
+            font-size: 18px;
+            margin: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display">
+
+    <div>
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="appendValue('/')">/</button>
+        <button onclick="appendValue('*')">*</button>
+        <button onclick="appendValue('-')">-</button>
+    </div>
+
+    <div>
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('+')">+</button>
+    </div>
+
+    <div>
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="calculate()">=</button>
+    </div>
+
+    <div>
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('0')">0</button>
+    </div>
+</div>
+
+<script>
+function appendValue(value) {
+    document.getElementById("display").value += value;
+}
+
+function calculate() {
+    let result = eval(document.getElementById("display").value);
+    document.getElementById("display").value = result;
+}
+
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+</script>
+</body>
+</html>
